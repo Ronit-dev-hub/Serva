@@ -1,6 +1,19 @@
-# Getting Started with Create React App
+# Serva - Secure Financial Management Application
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+
+## Data Storage
+
+### Individual User Config Files
+- Each user account has its own JSON config file stored in `~/.serva-data/`
+- Data files are named `{userId}-config.json`
+- Contains all user-specific data: accounts, transactions, categories, etc.
+- Simple JSON format for easy backup and portability
+
+### Access Control
+- Data files can only be accessed through the application
+- Authentication required for all data operations
+- Each user can only access their own data file
 
 ## Available Scripts
 

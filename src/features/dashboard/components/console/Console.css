@@ -1,0 +1,48 @@
+.console-view {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.month-selector {
+  background: #ffffff;
+  border: 2px solid #000;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.income-expense-overview {
+  background: #ffffff;
+  border: 2px solid #000;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.budget-category-card {
+  background: #ffffff;
+  border: 2px solid #000;
+  padding: 16px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background-color 0.2s;
+}
+
+.budget-category-card:hover {
+  background-color: #f5f5f5;
+}
+
+.add-category-card {
+  background: #ffffff;
+  border: 2px dashed #000;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.add-category-card:hover {
+  background: #f5f5f5;
+}
