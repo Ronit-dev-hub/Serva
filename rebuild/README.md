@@ -59,7 +59,7 @@ npm test                 # pure finance / compatibility / persistence regression
 npm run lint
 npm run build
 npm run format:check
-# With npm run dev running at 4173:
+# Browser suite starts its frontend on 4173 if needed:
 npm run test:e2e          # Chrome desktop + mobile journeys and axe A/AA checks
 # With emulators running:
 npm run test:emulator     # synthetic Auth, Firestore and authorization checks

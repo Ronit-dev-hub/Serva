@@ -7,7 +7,7 @@
 5. [x] Budgets, copy/rollover, overview/analysis, custom-date history, profile/currency/categories.
 6. [x] Firebase Auth + emulator data integration and rules; production adapter is read-only import.
 7. [x] Final complete desktop/mobile regression run and screenshot review: 12 Playwright checks pass.
-8. [ ] Implementation commit, final handoff and authorized branch push. Initial push blocked by automatic approval review; see PROGRESS.
+8. [x] Implementation committed, handoff finalized, branch pushed and upstream set. Initial review block resolved with explicit authorization evidence; see PROGRESS.
 
 Acceptance: meaningful original capabilities mapped; cash and ledger saved together; sale/repayment relationships validated; original files unchanged; imports reversible; personal mode contains no demo figures; clear standalone run instructions. No writes or migrations to the original database.
 
