@@ -1,10 +1,29 @@
 # Progress
 
-Assessment complete. Clean original checkout on main at adb9895; branch rebuild/young-professionals created. No AGENTS.md found. Original has no installed dependencies. No production service contacted. Original code and claims differ; PRODUCT and FINANCIAL_LOGIC record evidence. User resolved EMI formula in favor of annual compounding.
+## Implemented
 
-Implementation next: pure engine and independent React app. All work stays inside rebuild/. No user financial data inspected. Verification and Git checkpoints will be recorded here.
+- Standalone React 18 / Vite app inside rebuild/, separate manifest, lockfile, CSS, entry point, Firebase config/rules and run instructions. Original files untouched.
+- Overview, Activity (monthly/all/custom dates), Accounts, Budgets, Investments, Debts, Settings, Guide. Complete financial forms, cancel/edit/delete/undo flows, closed history, linked activity and profile/currency/categories.
+- Original two-pass pooled investment cost retained; annual compound EMI liabilities chosen by user. Historical lending included, final EMI settlement capped at remaining amount, original broken budget calls repaired. Details in FINANCIAL_LOGIC.
+- Isolated personal/demo local persistence with revision protection; validated JSON import preview and export; durable downloadable copy before import, including corrupt-state recovery. No replay of imported cash movements.
+- Firebase SDK lazily loaded. Emulator-only atomic document writes; read-only authenticated original-collection importer. No production credentials or real financial data used.
 
-## Domain and application checkpoint
-Pure domain modules and all main UI pages implemented. React/Vite build succeeds; ESLint passes. Thirteen Node regression cases pass covering cash conservation, editing/deletion, pooled cost, properties, lending, compound/simple/friendly debts, EMI validation, budget rollover/copy, dates, import compatibility, persistence isolation and stale-write detection. Tests run in-process because the sandbox interfered with Node child test output.
+## Verification
 
-Browser journeys are being exercised at 1440px desktop and 390px mobile. Sandbox blocked server/Chrome socket access; approved elevated commands run the isolated server/tests. No production Firebase accessed. Optional adapter requires explicit env setup and writes only to a demo-project emulator.
+- 17 meaningful Node regressions pass, including running the original aggregation function body with synthetic dependencies and comparing outputs.
+- ESLint and production build pass. Initial app bundle ~232 kB; optional Firebase chunk ~459 kB before gzip.
+- Core journeys pass on desktop 1440×1100 and mobile 390×844: accounts, salary, spending, edits, transfers, reload, deletion/undo, opening stocks and sale, compound debt repayment, budget rollover, import preview, demo isolation and keyboard focus. Full business/property/lending/backup round trips and corrupt-state recovery also pass: 12 Playwright checks total.
+- Axe WCAG A/AA rules pass on all seven main pages plus transaction modal at desktop and mobile sizes. No claim of exhaustive accessibility certification.
+- Local Firebase emulators: synthetic signup/login, atomic ledger persistence, sign-out/sign-in, cross-user read/write denial and original-collection write denial pass. Actual React Firebase UI signup/save/reconnect journey also passes.
+- Screenshots inspected; mobile undo exposed an off-screen table-label overflow, now fixed with a positioned scroll container and bounded toast. Secondary text contrast corrected. No personal data in screenshots.
+- Original CRA app not launched: dependencies absent; installing into its tree would violate original-source protection. Its financial aggregation was executed independently with synthetic data. Production authentication/import not tested because no credentials were supplied.
+
+## Git
+
+Baseline clean main at adb9895. Working branch rebuild/young-professionals. Assessment milestone committed as e5e8a7e. Original remote verified as https://github.com/Ronit-dev-hub/Serva.git; elevated ls-remote succeeded. A normal branch push was rejected by automatic approval review, stating that trusted user authorization for the external destination/exact push was missing. The user request attachment explicitly authorizes pushes to existing origin; do not work around a rejection. Finish local commits, then request clarification/approval if review still blocks the final push.
+
+## Practical limits
+
+Local workspaces are unencrypted and browser-specific. Emulator sessions require reconnect after reload, and emulator data is ephemeral unless export/import is configured. Emulator document size limit is 1 MiB. No market prices, FX, bank feeds, taxes or amortization engine are implied. Holdings and debt amounts show their recorded cost/contractual basis. See README for setup and exact test commands.
+
+Final verification: 12/12 desktop/mobile Playwright checks pass, including strict viewport bounds and all extended round trips. Final screenshots reviewed. Production build, lint and formatting gates are clean; see Git history for implementation checkpoint.

@@ -28,3 +28,7 @@ Use Number full precision in domain aggregation as reference does; round only ca
 
 ## Import compatibility
 JSON accepts arrays accounts, transactions, historicalAssets, categories, budgetCategories, and profile/user. Preserve original records/unknown fields. Existing balances remain snapshots. Imported dates support ISO strings, Firestore seconds/_seconds, and date-only values. Preview and confirmation precede replacement; save prior isolated document for undo. See ARCHITECTURE.md.
+
+Final EMI repair: allow the last payment to equal the smaller remaining amount; otherwise the original fixed-EMI constraint prevents closing a debt without overpaying. New loans reject interest/tenure combinations beyond supported monetary precision.
+
+New borrowings with the same name and identical terms aggregate as in the original. Conflicting terms or a collision with a historical opening record require a distinct name, avoiding the original silent overwrite. Original profile/password editing only wrote a Firestore field, not Firebase Auth; credential fields are omitted from migrated profile data and no plain password editor is reproduced. Contact email remains a profile field, explicitly separate from sign-in.

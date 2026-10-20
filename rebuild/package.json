@@ -1,0 +1,37 @@
+{
+  "name": "serva-rebuild",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 4173 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4174 --strictPort",
+    "test": "node tests/finance.test.js",
+    "lint": "eslint .",
+    "test:e2e": "playwright test",
+    "emulators": "firebase emulators:start --project demo-serva-rebuild --only auth,firestore",
+    "test:emulator": "node tests/emulator.mjs",
+    "test:firebase-ui": "playwright test --config=playwright.firebase.config.js",
+    "format": "prettier --write src tests *.js *.json",
+    "format:check": "prettier --check src tests *.js *.json"
+  },
+  "dependencies": {
+    "firebase": "12.4.0",
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@eslint/js": "9.39.1",
+    "@playwright/test": "1.56.1",
+    "@vitejs/plugin-react": "4.7.0",
+    "eslint": "9.39.1",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "firebase-tools": "^14.17.0",
+    "globals": "16.5.0",
+    "prettier": "^3.6.2",
+    "vite": "6.4.1"
+  }
+}

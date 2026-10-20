@@ -1,12 +1,14 @@
 # Plan
 
-1. [x] Read source, map capabilities, record financial discrepancies, create isolated branch.
-2. [x] Resolve material EMI ambiguity: annual compounding selected by user.
-3. [ ] Pure financial engine, import/export compatibility and isolated persistence; regression cases.
-4. [ ] Complete accounts, transaction types, holdings/debts, historical records, editing/recovery.
-5. [ ] Monthly budgets, copy/rollover, overview/analysis, settings and profile.
-6. [ ] Optional Firebase auth/data integration without production writes.
-7. [ ] Build/lint/tests, desktop/mobile browser QA, capability audit.
-8. [ ] Final docs, incremental commits and verified branch push.
+1. [x] Read source, map capabilities, document financial discrepancies, create isolated branch.
+2. [x] Resolve material EMI ambiguity: user selected annual compounding.
+3. [x] Pure financial engine, original-aggregation parity, import/export compatibility, isolated persistence.
+4. [x] Accounts, every transaction purpose, holdings/debts, opening records, editing, protected deletion, undo.
+5. [x] Budgets, copy/rollover, overview/analysis, custom-date history, profile/currency/categories.
+6. [x] Firebase Auth + emulator data integration and rules; production adapter is read-only import.
+7. [x] Final complete desktop/mobile regression run and screenshot review: 12 Playwright checks pass.
+8. [ ] Implementation commit, final handoff and authorized branch push. Initial push blocked by automatic approval review; see PROGRESS.
 
-Acceptance: all meaningful source capabilities mapped; cash changes and ledger persisted together; sale/repayment relationships validated; original files unchanged; data import reversible; no demo numbers in personal mode; docs and run commands accurate. Git operations only on authorized branch; stage explicit rebuild paths and exclude dependencies, build output, databases and .env. No live DB migration.
+Acceptance: meaningful original capabilities mapped; cash and ledger saved together; sale/repayment relationships validated; original files unchanged; imports reversible; personal mode contains no demo figures; clear standalone run instructions. No writes or migrations to the original database.
+
+Git: existing repository, dedicated rebuild/young-professionals branch, explicit rebuild paths only; exclude dependencies, output, local data and .env. User authorized incremental commits and ordinary pushes to existing origin. No default-branch push, merge, force-push, history rewrite or deployment.

@@ -14,3 +14,11 @@ Optional Firebase adapter uses env configuration (never original hardcoded proje
 Design: dark forest navigation, warm paper canvas, restrained green, amber attention states, tabular monetary figures, strong typographic hierarchy. Responsive sidebar becomes a mobile top nav; native dialog focus handling, semantic labels, visible keyboard focus, readable table overflow.
 
 No external fonts, analytics, market requests, or decorative image dependencies. No live deployment.
+
+## Verified implementation details
+
+Firebase SDK is dynamically imported through data/firebase.js → firebase-client.js; local startup does not load it. Emulated writes use one authenticated user workspace document and optimistic revision matching. This keeps cash/ledger atomic, with Firestore's 1 MiB document limit explicitly documented. Emulator records are persistent across sign-in sessions while the emulator runs; durable emulator export/import is opt-in.
+
+Activity supports monthly, all-date, and custom-date views rather than a separate analysis route. Numerical comparisons and allocation bars answer actual flow and allocation questions without inventing a market-value time series (the original investment API returns no time series).
+
+Native dialog manages focus, Escape and backdrop dismissal. Axe checks cover every main page and the transaction dialog on desktop/mobile; actual journey checks include persistence and undo. See PROGRESS.md for final results.
